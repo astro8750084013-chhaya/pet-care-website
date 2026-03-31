@@ -1,0 +1,228 @@
+﻿<<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet Care Pro</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Best pet care services near you">
+    <meta name="keywords" content="pet care, vet clinic, dog care">
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f5f7fa;
+        }
+
+        header {
+            background: linear-gradient(45deg, #4CAF50, #2E8B57);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #222;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background: #4CAF50;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px;
+            background: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b') no-repeat center;
+            background-size: cover;
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            width: 250px;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        section {
+            padding: 20px;
+            text-align: center;
+        }
+
+        input, textarea {
+            padding: 10px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 Pet Care Pro</h1>
+    <p>Your Pet's Best Friend</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="hero">
+    <h1>Welcome to Pet Care</h1>
+    <p>We love your pets ❤️</p>
+    <button onclick="showTip()">Get Tip</button>
+</div>
+
+<!-- SERVICES -->
+<div class="container">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a">
+        <h3>Dog Care 🐕</h3>
+        <p>Healthy food & exercise</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131">
+        <h3>Cat Care 🐈</h3>
+        <p>Clean & safe environment</p>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee">
+        <h3>Bird Care 🐦</h3>
+        <p>Fresh food & care</p>
+    </div>
+</div>
+
+<!-- CLINICS -->
+<section>
+    <h2>Nearby Pet Clinics 🐾</h2>
+
+    <div class="card">Doggy World Veterinary Hospital</div>
+    <div class="card">24x7 Pet Clinic</div>
+    <div class="card">Dr Dheeraj Pets Clinic</div>
+    <div class="card">Sanjay Gandhi Animal Care</div>
+</section>
+
+<!-- GOOGLE MAP -->
+<section>
+    <h2>Find Clinics on Map 📍</h2>
+    <iframe src="https://www.google.com/maps?q=pet+clinic+near+me&output=embed"
+        width="100%" height="300" style="border:0;">
+    </iframe>
+</section>
+
+<!-- BOOKING -->
+<section>
+    <h2>Book Appointment 🐾</h2>
+
+    <input type="text" id="name" placeholder="Your Name"><br><br>
+    <input type="date" id="date"><br><br>
+    <button onclick="book()">Book Now</button>
+</section>
+
+<!-- CONTACT -->
+<section>
+    <h2>Contact Us 📞</h2>
+
+    <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Your Name" required><br><br>
+        <input type="email" placeholder="Your Email" required><br><br>
+        <textarea placeholder="Your Message" required></textarea><br><br>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Pet Care Pro | Made by You 💻</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/9899750130?text=Hi%20I%20need%20pet%20help" class="whatsapp">💬</a>
+
+<script>
+function showTip() {
+    alert("Tip: Give fresh water daily 🐾");
+}
+
+function book() {
+    let name = document.getElementById("name").value;
+    let date = document.getElementById("date").value;
+
+    if(name && date) {
+        alert("Appointment booked for " + name + " on " + date);
+    } else {
+        alert("Please fill all details");
+    }
+}
+
+function submitForm(e) {
+    e.preventDefault();
+    alert("Message sent successfully ✅");
+}
+
+window.onload = function() {
+    alert("Welcome to Pet Care Pro 🐾");
+}
+</script>
+
+</body>
+</html>
